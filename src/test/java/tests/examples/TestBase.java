@@ -25,22 +25,17 @@ public class TestBase {
     static void beforeAll() {
         Configuration.baseUrl = System.getProperty("baseUrl", "https://www.red-soft.ru/ru/");
         Configuration.browser = System.getProperty("browser", "chrome");
-
-        // УБРАЛИ ЖЕСТКУЮ ПРИВЯЗКУ К ВЕРСИИ 155.0
-        String browserVersion = System.getProperty("browserVersion");
-        if (browserVersion != null && !browserVersion.isEmpty()) {
-            Configuration.browserVersion = browserVersion;
-        }
-
         Configuration.headless = Boolean.parseBoolean(System.getProperty("headless", "false"));
         Configuration.browserSize = System.getProperty("browserSize", "1920x1080");
-
-        String remote = System.getProperty("remote");
-        if (remote != null && !remote.isEmpty()) {
-            Configuration.remote = remote;
-        }
-
         Configuration.timeout = 15000;
+
+        // ЖЕСТКО ПРОПИСАН SELENOID (если Jenkins не передал remote)
+        Configuration.remote = System.getProperty("remote", "https://user1:1234@selenoid.qa.guru/wd/hub");
+
+        String browserVersion = System.getProperty("browser_version");
+        if (browserVersion != null && !browserVersion.isEmpty() && !browserVersion.equalsIgnoreCase("latest")) {
+            Configuration.browserVersion = browserVersion;
+        }
 
         ChromeOptions chromeOptions = new ChromeOptions();
         chromeOptions.addArguments("--disable-dev-shm-usage", "--no-sandbox");
