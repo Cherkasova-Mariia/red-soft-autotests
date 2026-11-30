@@ -25,11 +25,13 @@ public class TestBase {
     static void beforeAll() {
         Configuration.baseUrl = System.getProperty("baseUrl", "https://www.red-soft.ru/ru/");
         Configuration.browser = System.getProperty("browser", "chrome");
-        // Если версия не передана — Selenium Manager сам подберет подходящую
+
+        // УБРАЛИ ЖЕСТКУЮ ПРИВЯЗКУ К ВЕРСИИ 155.0
         String browserVersion = System.getProperty("browserVersion");
         if (browserVersion != null && !browserVersion.isEmpty()) {
             Configuration.browserVersion = browserVersion;
         }
+
         Configuration.headless = Boolean.parseBoolean(System.getProperty("headless", "false"));
         Configuration.browserSize = System.getProperty("browserSize", "1920x1080");
 
