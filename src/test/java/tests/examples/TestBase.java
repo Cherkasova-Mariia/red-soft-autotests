@@ -29,8 +29,24 @@ public class TestBase {
         Configuration.browserSize = System.getProperty("browserSize", "1920x1080");
         Configuration.timeout = 15000;
 
-        // ЖЕСТКО ПРОПИСАН SELENOID (если Jenkins не передал remote)
-        Configuration.remote = System.getProperty("remote", "https://user1:1234@selenoid.qa.guru/wd/hub");
+        // --- НОВАЯ ЛОГИКА СБОРКИ REMOTE URL ---
+        // 1. Получаем хост (например, "selenoid.qa.guru") из параметра Jenkins
+        String remoteHost = System.getProperty("remote");
+
+        // 2. Получаем логин и пароль из скрытого свойства Gradle
+        String credentials = System.getProperty("selenoidCredentials");
+
+        if (remoteHost != null && !remoteHost.isEmpty()) {
+            // Если хост передан, собираем URL
+            if (credentials != null && !credentials.isEmpty()) {
+                // https://user1:1234@selenoid.qa.guru/wd/hub
+                Configuration.remote = "https://" + credentials + "@" + remoteHost + "/wd/hub";
+            } else {
+                // Если это локальный запуск и пароля нет
+                Configuration.remote = "https://" + remoteHost + "/wd/hub";
+            }
+        }
+        // --------------------------------------
 
         String browserVersion = System.getProperty("browser_version");
         if (browserVersion != null && !browserVersion.isEmpty() && !browserVersion.equalsIgnoreCase("latest")) {
