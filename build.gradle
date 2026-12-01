@@ -37,7 +37,20 @@ dependencies {
 
 tasks.withType(Test) {
     useJUnitPlatform()
-    ignoreFailures = true
+    ignoreFailures = true // Сборка не будет падать (краснеть) при падении тестов
+
+    // 1. Передаем системное свойство с паролем (из блока System properties в Jenkins)
+    systemProperty "selenoidCredentials", System.getProperty("selenoidCredentials")
+
+    // 2. Передаем параметры проекта (те, что начинаются с -P в логе Jenkins)
+    systemProperty "remote", project.findProperty("remote") ?: ""
+    systemProperty "baseUrl", project.findProperty("baseUrl") ?: ""
+    systemProperty "browser", project.findProperty("browser") ?: ""
+    systemProperty "browser_version", project.findProperty("browser_version") ?: ""
+    systemProperty "headless", project.findProperty("headless") ?: "false"
+
+    // Связываем параметр browser_size из Jenkins с browserSize, который ждет ваш код
+    systemProperty "browserSize", project.findProperty("browser_size") ?: "1920x1080"
 
     testLogging {
         lifecycle {
