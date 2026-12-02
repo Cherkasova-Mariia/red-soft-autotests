@@ -140,4 +140,4 @@ clean test
 
 ---
 
-![Selenoid Video](images/video/Video.gif)
+![Selenoid Video](/images/video/video.gif)
