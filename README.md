@@ -24,17 +24,7 @@
 
 ## Технологии и инструменты:
 
-<img src="images/logo/intellij.svg" width="40" height="40" alt="IDEA"/>
-<img src="images/logo/java.svg" width="40" height="40" alt="IDEA"/>
-<img src="images/logo/github.svg" width="40" height="40" alt="IDEA"/>
-<img src="images/logo/junit5.svg" width="40" height="40" alt="IDEA"/>
-<img src="images/logo/Allure.svg" width="40" height="40" alt="IDEA"/>
-<img src="images/logo/Allure2.svg" width="40" height="40" alt="IDEA"/>
-<img src="images/logo/Jenkins.svg" width="40" height="40" alt="IDEA"/>
-<img src="images/logo/Jira.svg" width="40" height="40" alt="IDEA"/>
-<img src="images/logo/Selenide.svg" width="40" height="40" alt="IDEA"/>
-<img src="images/logo/Selenoid.svg" width="40" height="40" alt="IDEA"/>
-
+<img src="images/logo/intellij.svg" width="40" height="40" alt="IDEA"/><img src="images/logo/java.svg" width="40" height="40" alt="IDEA"/><img src="images/logo/github.svg" width="40" height="40" alt="IDEA"/><img src="images/logo/junit5.svg" width="40" height="40" alt="IDEA"/><img src="images/logo/Allure.svg" width="40" height="40" alt="IDEA"/><img src="images/logo/Allure2.svg" width="40" height="40" alt="IDEA"/><img src="images/logo/Jenkins.svg" width="40" height="40" alt="IDEA"/><img src="images/logo/Jira.svg" width="40" height="40" alt="IDEA"/><img src="images/logo/Selenide.svg" width="40" height="40" alt="IDEA"/><img src="images/logo/Selenoid.svg" width="40" height="40" alt="IDEA"/>
 
 ---
 
@@ -151,6 +141,3 @@ clean test
 ---
 
 ![Selenoid Video](images/video/Video.gif)
-
-
-
